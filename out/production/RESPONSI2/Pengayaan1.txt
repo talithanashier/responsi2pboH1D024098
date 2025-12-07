@@ -1,0 +1,41 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek.
+Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa keuntungannya?
+Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
+Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
+
+Jawaban
+1. perbedaan fungsi dan prosedur dalam pemrograman berorientasi projek yaitu:
+   fungsi: mengembalikan nilai, menghasilkan output berdasarkan input, contoh: int hitungTotal()
+   prosedur: tidak mengembalikan nilai, menjalankan aksi, contoh: void tampilkanMenu()
+
+2. menggunakan konstanta menurut saya penting, karena:
+   Nilai tidak berubah, mencegah perubahan tidak sengaja, lebih efisien terutama jika konstanta dipakai oleh banyak objek, membuat kode lebih mudah dipahami
+
+3. yang terjadi ketika mencoba mengubah nilai konstanta yaitu:
+   terjadi error saat kompilasi, program tidak bisa dijalankan dengan baik
+   contoh:
+   class produk{
+       final double PAJAK=0,1;}
+   public class Main{
+       public static void main (String[] args){
+           Produk p=new Produk();
+           p.PAJAK=0,1;
+       }
+   }
+   dengan keterangan error yang mungkin muncul: cannot assign a value to final variable PAJAK
+
+4. cara mendefinisikan konstanta dalam java
+   dalam bahasa Java, konstanta didefinisikan menggunakan kata kunci final, yang berarti
+   nilai variabel tersebut tidak dapat diubah setelah diberikan nilai awal. jika konstanta
+   tersebut ingin digunakan secara umum oleh seluruh objek dalam suatu kelas, maka biasanya
+   ditambahkan juga kata kunci static, sehingga menjadi static final. konstanta semacam ini
+   hanya disimpan satu kali di memori dan dapat langsung diakses tanpa harus membuat objek
+   dari kelas tersebut.
+   Sebagai contoh, konstanta dapat dideklarasikan seperti:
+   public static final double PAJAK = 0.1; atau public static final String APP_NAME = "Sistem Belanja";
+   selain itu, java memiliki konvensi penulisan nama konstanta menggunakan huruf kapital seluruhnya
+   dengan pemisah underscore seperti MAX_VALUE, atau DEFAULT_TAX, agar lebih mudah
+   dikenali sebagai nilai tetap.

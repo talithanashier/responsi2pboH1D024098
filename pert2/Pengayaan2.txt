@@ -1,0 +1,36 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Apa yang dimaksud dengan constructor overloading dalam pemrograman berorientasi objek?
+Bagaimana cara Java membedakan constructor yang memiliki nama sama namun parameter berbeda?
+Apa perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabel = nilai) dengan menggunakan method setter?
+Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi data dalam sebuah class!
+Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
+
+Jawaban
+1. yang dimaksud dengan constructor overloading dalam pemrograman berorientasi objek adalah kondisi ketika sebuah kelas
+   memiliki lebih dari 1 konstruktor dengan nama yanng sama namun parameter berbeda, baik dari segi jumlah,
+   tipe data, atau urutan parameternya. tujuan dari constructor overloading adalah memberikan dleksibilitas
+   dalam membuat objek, sehingga objek dapat dibangun dengan data yang berbeda sesuai kebutuhan programmer.
+
+2. java membedakan constructor yang namanya sama melalui parameter list, yaitu jumlah parameter,
+   tipe data parameter, atau urutan parameternya. dengan demikian, meskipun nama constructornya sama,
+   java dapat menentukan constructor mana yang akan dipanggil berdasarkan argumen yang diberikan
+   saat objek dibuat.
+
+3. perbedaan antara mengakses variabel secara langsung dengan menggunakan method setter?
+   jika variabel diiakses langsung maka data dapat diubah tanpa batasan apapun, sehingga rawan kesalahan
+   atau nilai yang tidak valid. sementara itu, setter memungkinkan programmer membuahkan logika validasi sebelum data diubah.
+   dengan setter kita bisa memastikan bahwa nilai yang diatur selalu sesuai dengan aturan yang ditentukan.
+
+4. enkapsulasi adalah konsep dalam OOP yang tujuannya membungkus data dan method dalam satu kesatuan class
+   serta membatasi akses dari luar. Dengan menjadikan variabel sebagai private, data menjadi terlindungi
+   dan tidak dapat diakses langsung oleh kode diluar class/ akses hanya dapat dilakukan melalui method seperti
+   getter dan setter. method ini juga berfungsi sebagai penjaga yang menentukan apakah data
+   boleh-dan memcegah manipulasi yang tidak selesai
+
+5. constructor tidak memiliki return type karena tujuannya bukan untuk mengembalikan nilai, melainkan untuk
+   menginisialisasi objek baru. Java secara otomatis mengembalikan instance (objek) baru dari kelas
+   ketika constructor dipanggil, sehingga programmer tidak perlu menuliskan return.
+   Selain itu, constructor tidak menggunakan kata kunci void karena itu akan membuatnya dianggap
+   sebagai method biasa, bukan constructor, sehingga tidak akan dieksekusi saat objek dibuat.

@@ -1,0 +1,38 @@
+Setelah anda menyelesaikan kode, tolong jawab pertanyaan dibawah ini ya =
+
+
+1. Apa tujuan utama adanya interface dalam pemrograman berorientasi objek, dan bagaimana interface membantu menciptakan kontrak perilaku?
+2. Mengapa interface dapat memiliki banyak implementasi, dan apa makna konseptual dari kemampuan tersebut dalam desain sistem?
+3. Apa perbedaan mendasar antara extends dan implements dalam konteks interface, jika dilihat secara konsep tanpa melihat contoh kode?
+4. Apa alasan diperkenalkannya default method dalam interface, dan bagaimana fitur ini memengaruhi keberlangsungan (compatibility) suatu sistem yang sudah berjalan?
+5. Bagaimana konsep multiple interface memperluas fleksibilitas desain tanpa menimbulkan masalah kompleksitas yang biasa muncul pada multiple inheritance?
+
+Jawab
+1. Tujuan utama interface dalam pemrograman berorientasi objek adalah menyediakan sebuah kontrak perilaku yang
+   harus dipatuhi oleh class yang mengimplementasikannya. Interface mengatur kumpulan method yang wajib ada,
+   namun tidak menentukan bagaimana method tersebut harus dijalankan. Dengan cara ini, interface memastikan
+   bahwa berbagai class yang berbeda tetap memiliki struktur perilaku yang konsisten, meskipun implementasinya bisa sangat bervariasi.
+   Hal ini membantu membangun sistem yang terorganisir, mudah diperluas, dan tidak bergantung pada implementasi spesifik dari setiap class.
+
+2. Interface dapat memiliki banyak implementasi karena ia hanya mendefinisikan perilaku, bukan detail teknisnya.
+   Artinya, banyak class dapat memenuhi kontrak yang sama dengan menyediakan versi perilaku yang berbeda-beda sesuai kebutuhan.
+   Secara konseptual, kemampuan ini memberikan fleksibilitas besar dalam desain sistem:
+   satu konsep umum dapat diwujudkan dalam berbagai bentuk.
+
+3. Secara konsep, extends pada interface berarti satu interface mewarisi kontrak dari interface lain dan memperluasnya,
+   tanpa memberikan implementasi. Sementara implements digunakan ketika sebuah class berkomitmen
+   untuk memenuhi seluruh method yang didefinisikan oleh interface tersebut. Dengan kata lain, extends menggabungkan
+   kontrak antar interface, sedangkan implements adalah tanda bahwa sebuah class akan menyediakan perilaku nyata dari kontrak tersebut.
+
+4. Default method diperkenalkan untuk menjaga kompatibilitas sistem yang sudah berjalan ketika interface perlu diperluas.
+   Sebelum adanya default method, menambahkan method baru ke interface akan menyebabkan semua class yang mengimplementasikannya
+   error karena belum menyediakan implementasi. Dengan default method, interface dapat memiliki
+   tambahan perilaku tanpa memaksa class lama menulis ulang kode. Fitur ini memungkinkan evolusi interface yang lebih fleksibel
+   tanpa merusak sistem existing, sekaligus memberikan pilihan bagi class baru untuk melakukan override jika membutuhkan implementasi yang berbeda.
+
+5. Multiple interface memungkinkan sebuah class memiliki banyak kontrak sekaligus tanpa mewarisi implementasi
+   atau state yang berpotensi bertabrakan, seperti yang terjadi pada multiple inheritance di bahasa lain.
+   Karena interface hanya berisi deklarasi method, tidak ada konflik dari sisi variabel atau kode yang diwarisi.
+   Hal ini memberikan fleksibilitas besar: satu class bisa memiliki berbagai kemampuan dari banyak interface
+   tanpa membawa kompleksitas pewarisan ganda. Dengan demikian, Java dapat tetap menawarkan fleksibilitas desain tingkat tinggi
+   namun tetap menjaga arsitektur yang aman dan terstruktur.

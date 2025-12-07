@@ -1,0 +1,44 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawaban
+1. alasan construcktor di class Member wajib memanggil constructor Customer dnegan super() agar atribut
+   yang diwariskan dari class Customer dapat diinisialisasi dnegan benar ketika objek Member dibuat. karena Member merupakan
+   turunan dari Customer, maka objek Member tetap memiliki atribut milik Customer , seperti nama, ID. jika constructor
+   Customer tidak dipanggil, atribut tersebut tidak akan mendapatkan nilai awal sesuai rancangan class induk. dengan memanggil
+   super() subclass memastikan bahwa seluruh proses inisialisasi dari superclass berjalan terlebih dahulu sebelum menerapkan
+   tambahan atribut atau logika khusus milik Member.
+
+2. Tujuan memanggil super.tampilkanInfo() saat Override method di subclass adalah untuk memastikan bahwa
+   versi lengkap dan konsisten dari method tetap dijalankan. dengan pemanggilan super.tampikanInfo(), subclass
+   dapat menjalankan versi method milik superclass sebelum atau sesudah menambahkan perilakuk baru. hal ini berguna ketika informasi
+   dasar dari superclass tetap relevan, sedangkan subclass hanya ingin menambahkan rincian tambahan.
+
+3. contoh kondisi pemanggilan super.method() sangat penting dalam pewarisan, yaitu ketika superclass memiliki proses inisialisasi
+   penting yang harus selalu dieksekusi, seperti menyiapkan koneksi database, validasi dasar, atau pencatatan log aktivitas.
+   misalnya, dalam class Customer terdpaat method tampilkanInfo() yang menampilkan identitas dasar, dan subclass
+   Member ingin menampilkan informasi tambahan seperti level membership atau poin reward. jika subclass tidak memanggi
+   super.tampilkanInfo(), maka informasi dasar yang penting bisa hilang. oleh karena itu, pemanggilan super.method() menjadi
+   krusial ketika perilaku iniduk wajib dipertahankan, namun tetap memungkinkan pengembangan perilaku baru dalam subclass.
+
+4. cara keyword super membedakan atribut yang namanya sama antara parent class dan child class.
+   jika sebuah atribut memiliki nama yang sama antara superclass dan subclass, java akan menganggao atribut milik subclass sebagai yang
+   menimpa atribut induk. dalam situasi ini, keyword super bergun untuk secara eksplisit mengakses atribut atau method
+   milik superclass. misalnya, jika kedua kelas memililki variabel nama, maka penggunaan this.nama akan merujuk pada atribut
+   subclass, sementara super.nama merujuk pada atribut superclass. dengan demikian, super membantu mencegah ambiguitas dan memberi
+   kontrol penuh kepada programmer untuk memilih versi atribur atau method yang ingin diakses.
+
+5. alasan inheritance lebih efisien dibanding menyalin atribut dan method ke class Member
+   inheritance jauh lebih efisien karena memungkinkan class Member untuk otomatis mewarisi seluruh atribut dan method
+   dari Customer tanpa harus duplikasi manual. jika semua aspek disalin ukang, rawan terjadi redundansi. ketika terjadi
+   perubahan pada class Customer, maka seluruh salinan di class lain  harus diperbarui secara manual dan rawan bug. maka,
+   dengan inheritance perubahan cukup dilakukan di satu tempat dan otomatis berlaku ke seluruh subclass.

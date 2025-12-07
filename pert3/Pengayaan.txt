@@ -1,0 +1,45 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa fungsi keyword 'extends' dalam deklarasi class Java?
+2. Jelaskan perbedaan antara Method Overloading (yang ada di latihan sebelumnya) dengan Method Overriding (yang ada di latihan ini)!
+3. Apa kegunaan keyword 'super' di dalam constructor subclass (Manajer)?
+4. Jika variabel di class Karyawan diubah access modifier-nya menjadi 'private', apa yang akan terjadi pada class Manajer? Bagaimana solusinya?
+5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
+
+Jawaban:
+1. Keywoard extends pada java digunakan untuk membentuk inheritance antara dua kelas,
+   dimana sebuah subclass dapat mewarisi atribut dan method dari superclassnya. dengan menggunakan extends
+   sebuha kelas tidak perlu menulis ulang fitur yang sudah dimiliki kelas induk, sehingga kode menjadi lebih
+   efisien, lebih terstruktur, dan lebih mudah dikelola. selain itu, extends juga memungkinkan konsep
+   permodelan "is-a", misalnya mesinMotor adalah turunan dari defaultMesin
+
+2. Perbedaan antara method overloading dan method overriding
+   method overloading: kondisi ketika beberapa method didalam satu kelas memiliki nama yang sama dengan parameter
+   berbeda. tujuannya adalah fleksibilitas dalam pemanggilan method yang sama denngan bentuk input yang berbeda.
+   method overriding: kondisi yang terjadi ketika subclass mendefinisikan method milik superclass dengan nama,
+   dan parameter yang sama. tujuannya adalah mengubah dan menyesuaikan perilaku method bawaan agar sesuai dengan
+   kebutuhan subclass.
+
+3. keyword super pada constructor subclass digunakan untuk memanggil consttructor millik superclass agar atribut
+   yang diwarisi dapat diinisialisasi dengan benar. tanpa pemanggilan super atribut dari kelas induk tidak akan
+   mendapatkan nilai awal sesuai desain. selain memanggil constructor, super juga dapat digunakan untuk mengakses
+   method atau atribut milik superclass ketika terjadi penimpaan sehingga subclass daoat menggunakan implementasi
+   asli dari kelas induknya.
+   dengan kata lain, super berfungsi mempertahankan keterhubungan dan kontrol antara subclass denngan superclass
+
+4. dampak jika variabel di superclass menjadi private adalah variabel tersebut tidak dapat diakses secara langsung
+   oleh subclass. hal ini karena access modifier private membatasi akses hanya dalam kelas itu sendiri. akibatnya,
+   kode pada subclass yang mencoba mengakses variabel tersebut akan menyebabkan error.
+   solusi yang dapat dilakukan adalah mengubah akses variabel menjadi protected agar tetap dapat diwariskan dan diakses
+   oleh subclass, atau jika ingin tetap menggunakan private maka menyadiakan metode getter dan setter sehingga subclass
+   tetap dapat membaca ataupun mengubah nilai variabel tersebut secara tidak langsung
+
+5. penggunaan inheritance digunakan untuk menciptakan hubungan hierarkis antara kelas, sehingga subclass
+   dapat mewarisi atribut dan perilaku dari superclass. keuntungan utamanya adalah menghindari duplikasi kode karena
+   fitur umum ditempatkan dalam superclass dan dappat digunakan langsung oleh seluruh subclass. selain itu, inheritance
+   meningkatkan keteraturan program, memudahkan proses pemeliharaan, dan mempermudah pengembangan fitur baru karena
+   perubahaan pada superclass otomatis berdampak pada seluruh subclass. konsep ini juga mendukung polymorphism, yang
+   memungkinkan objek subclass diperlakukan sebagai objek superclass sehingga kode menjadi lebih fleksibel dan terstruktur.
+   tanpa inheritance setiap kelas harus ditulis terpisah tanpa hubungan, sehingga berpotensi menyebabkan redundansi
+   dan menyulitkan pengelolaan program.
